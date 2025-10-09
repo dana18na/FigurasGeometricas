@@ -11,6 +11,14 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Triangulo4A">
+
+        <activity android:name=".Vistas.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".Vistas.CirculoView"
             android:exported="false" />
@@ -25,7 +33,7 @@
             android:name=".Vistas.Rectangulo"
             android:exported="false" />
         <activity
-            android:name=".Vistas.MainActivity"
+            android:name=".Vistas.TrianguloView"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

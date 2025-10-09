@@ -1,87 +1,46 @@
 package com.example.triangulo4a.Vistas
-
+import android.content.Intent
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Button
-import android.widget.EditText
-import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
+import android.widget.Spinner
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.example.triangulo4a.Contratos.ContratoTriangulo
-import com.example.triangulo4a.Presentador.TrianguloPresenter
+import androidx.core.content.ContextCompat.startActivity
 import com.example.triangulo4a.R
-import kotlin.math.sqrt
-
-class MainActivity : AppCompatActivity(), ContratoTriangulo.Vista {
-    private lateinit var txvResultado: TextView
-    private lateinit var presentador: ContratoTriangulo.Presentador
-
-    fun setPresentador(presentador: ContratoTriangulo.Presentador){
-        this.presentador=presentador
-    }
 
 
+class MainActivity : AppCompatActivity(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.activity_menu)
 
+        val spinner = findViewById<Spinner>(R.id.spinnerFiguras)
+        val btnIr = findViewById<Button>(R.id.btnIr)
 
-        val txtl1: EditText =findViewById<EditText>(R.id.edtL1)
-        val txtl2: EditText =findViewById<EditText>(R.id.edtL2)
-        val txtl3: EditText =findViewById<EditText>(R.id.edtL3)
-        val btnArea: Button =findViewById<Button>(R.id.btnArea)
-        val btnPerimetro: Button =findViewById<Button>(R.id.btnPerimetro)
-        val btnTipo: Button =findViewById<Button>(R.id.btnTipo)
-        txvResultado=findViewById<TextView>(R.id.txvRes)
+        // Lista de figuras
+        val figuras = listOf("Rectángulo", "Triángulo", "Círculo", "Cuadrado")
 
+        // Adaptador para el Spinner
+        val adaptador = ArrayAdapter(this, android.R.layout.simple_spinner_item, figuras)
+        adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinner.adapter = adaptador
 
-        presentador= TrianguloPresenter(this)
+        // Acción del botón
+        btnIr.setOnClickListener {
+            val seleccion = spinner.selectedItem.toString()
 
+            val intent = when (seleccion) {
+                "Rectángulo" -> Intent(this, Rectangulo::class.java)
+                "Triángulo" -> Intent(this, TrianguloView::class.java)
+                "Círculo" -> Intent(this, CirculoView::class.java)
+                "Cuadrado" -> Intent(this, CuadradoView::class.java)
+                else -> null
+            }
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+            intent?.let { startActivity(it) }
         }
-
-        btnPerimetro.setOnClickListener{
-            val l1=txtl1.text.toString().toFloat()
-            val l2=txtl2.text.toString().toFloat()
-            val l3=txtl3.text.toString().toFloat()
-            presentador.perimetro(l1,l2,l3)
-        }
-
-        btnTipo.setOnClickListener {
-            val l1=txtl1.text.toString().toFloat()
-            val l2=txtl2.text.toString().toFloat()
-            val l3=txtl3.text.toString().toFloat()
-            presentador.tipo(l1,l2,l3)
-        }
-
-        btnArea.setOnClickListener {
-            val l1=txtl1.text.toString().toFloat()
-            val l2=txtl2.text.toString().toFloat()
-            val l3=txtl3.text.toString().toFloat()
-            presentador.area(l1,l2,l3)
-        }
-    }
-
-    override fun showArea(area: Float) {
-        txvResultado.text="El area es ${area}"
-    }
-
-    override fun showPerimetro(perimetro: Float) {
-        txvResultado.text="El perimetro es ${perimetro}"
-    }
-
-    override fun showTipo(tipo: String) {
-        txvResultado.text="El tipo es ${tipo}"
-    }
-
-    override fun showError(msg: String) {
-        txvResultado.text=msg
     }
 
 }
+
+
